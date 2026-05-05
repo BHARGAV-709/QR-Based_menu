@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #F5F5F0;
+  --foreground: #0D2C22;
+  --card: #ffffff;
+  --card-foreground: #0D2C22;
+  --popover: #ffffff;
+  --popover-foreground: #0D2C22;
+  --primary: #C9A050;
+  --primary-foreground: #ffffff;
+  --secondary: #E8E8E0;
+  --secondary-foreground: #0D2C22;
+  --muted: #E8E8E0;
+  --muted-foreground: #606C68;
+  --accent: #E8E8E0;
+  --accent-foreground: #0D2C22;
+  --destructive: #ea4335;
+  --destructive-foreground: #ffffff;
+  --border: #D1D1C7;
+  --input: #ffffff;
+  --ring: #C9A050;
+  --radius: 0rem;
+}
+
+.dark {
+  --background: #0D2C22;
+  --foreground: #F5F5F0;
+  --card: #0A221A;
+  --card-foreground: #F5F5F0;
+  --popover: #0A221A;
+  --popover-foreground: #F5F5F0;
+  --primary: #C9A050;
+  --primary-foreground: #0D2C22;
+  --secondary: #143D31;
+  --secondary-foreground: #F5F5F0;
+  --muted: #143D31;
+  --muted-foreground: #A0B0AC;
+  --accent: #143D31;
+  --accent-foreground: #F5F5F0;
+  --border: #143D31;
+  --input: #0D2C22;
+  --ring: #C9A050;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    box-sizing: border-box;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.3);
+    color: #d4af37;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer components {
+  .glass {
+    background-color: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-dark {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .text-gold {
+    background: linear-gradient(135deg, #d4af37 0%, #f1d592 50%, #d4af37 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #d4af37 0%, #f1d592 50%, #d4af37 100%);
+  }
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+}
